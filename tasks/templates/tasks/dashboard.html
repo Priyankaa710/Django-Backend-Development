@@ -1,0 +1,67 @@
+<!Doctype html>
+<html>
+    <head>
+        <title>Task Manager</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+    </head>
+    <body>
+    
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>TaskFlow</h2>
+        <ul>
+            <li>Dashboard</li>
+            <li>My Tasks</li>
+            <li>Completed</li>
+            <li>Settings</li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Welcome back! Manage your tasks efficiently.</p>
+            </div>
+
+            <button class="add-btn">+ Add New Task</button>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <h2>10</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <h2>6</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <h2>4</h2>
+            </div>
+        </div>
+
+        <div class="task-list">
+            <h2>My Tasks</h2>
+
+            <div class="task">
+                <h3>Complete Django Project</h3>
+                <p>Status: In Progress</p>
+            </div>
+
+            <div class="task">
+                <h3>Learn Python</h3>
+                <p>Status: Completed</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
