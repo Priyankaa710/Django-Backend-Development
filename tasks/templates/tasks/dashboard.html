@@ -33,33 +33,39 @@
         <div class="cards">
             <div class="card">
                 <h3>Total Tasks</h3>
-                <h2>10</h2>
+                <h2>{{total_tasks}}</h2>
             </div>
 
             <div class="card">
                 <h3>Completed</h3>
-                <h2>6</h2>
+                <h2>{{completed_task}}</h2>
             </div>
 
             <div class="card">
                 <h3>Pending</h3>
-                <h2>4</h2>
+                <h2>{{pending_task}}</h2>
             </div>
         </div>
 
         <div class="task-list">
             <h2>My Tasks</h2>
-
+            {% for task in tasks %}
             <div class="task">
-                <h3>Complete Django Project</h3>
-                <p>Status: In Progress</p>
-            </div>
+                <h3>{{task.title}}</h3>
+                {% if task.status == "Completed" %}
+                <p class="complete">Completed</p>
 
-            <div class="task">
-                <h3>Learn Python</h3>
-                <p>Status: Completed</p>
-            </div>
+                {% elif task.status == "In Progress" %}
+                 <p class="progress">In Progress</p>
 
+                {% else %}
+                <p class="pending">Pending</p>
+
+                {% endif %}
+            </div>
+            {% empty %}
+                <p>No tasks available.</p>
+            {% endfor %}
         </div>
 
     </main>

@@ -165,10 +165,7 @@ body {
     border-bottom: none;
 }
 
-.task p {
-    color: #64748b;
-    margin-top: 8px;
-}
+
 
 /* Responsive Design */
 
@@ -190,4 +187,17 @@ body {
         align-items: flex-start;
         gap: 20px;
     }
+}
+/* Task Status Colors */
+
+.task p.complete {
+    color: green;
+}
+
+.task p.progress {
+    color: blue;
+}
+
+.task p.pending {
+    color: orange;
 }
