@@ -4,6 +4,10 @@ def home(request):
     return render(request, 'tasks/home.html')
 def dashboard(request):
     return render(request, 'tasks/dashboard.html')
+def base(request):
+    return render(request, 'tasks/base.html')
+def profile(request):
+    return render(request, 'tasks/profile.html')
 def dashboard(request):
     tasks=[
         {

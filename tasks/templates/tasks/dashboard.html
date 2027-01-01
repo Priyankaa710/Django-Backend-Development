@@ -1,12 +1,11 @@
-<!Doctype html>
-<html>
-    <head>
-        <title>Task Manager</title>
-        {% load static %}
-        <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
-    </head>
-    <body>
-    
+{% extends "tasks/base.html" %}
+
+{% block title %}
+    TaskFlow | Dashboard
+{% endblock %}
+
+{% block content %}
+
 <div class="dashboard">
 
     <aside class="sidebar">
@@ -31,43 +30,54 @@
         </div>
 
         <div class="cards">
+
             <div class="card">
                 <h3>Total Tasks</h3>
-                <h2>{{total_tasks}}</h2>
+                <h2>{{ total_tasks }}</h2>
             </div>
 
             <div class="card">
                 <h3>Completed</h3>
-                <h2>{{completed_task}}</h2>
+                <h2>{{ completed_task }}</h2>
             </div>
 
             <div class="card">
                 <h3>Pending</h3>
-                <h2>{{pending_task}}</h2>
+                <h2>{{ pending_task }}</h2>
             </div>
+
         </div>
 
         <div class="task-list">
             <h2>My Tasks</h2>
+
             {% for task in tasks %}
-            <div class="task">
-                <h3>{{task.title}}</h3>
-                {% if task.status == "Completed" %}
-                <p class="complete">Completed</p>
 
-                {% elif task.status == "In Progress" %}
-                 <p class="progress">In Progress</p>
+                <div class="task">
+                    <h3>{{ task.title }}</h3>
 
-                {% else %}
-                <p class="pending">Pending</p>
+                    {% if task.status == "Completed" %}
+                        <p class="complete">Completed</p>
 
-                {% endif %}
-            </div>
+                    {% elif task.status == "In Progress" %}
+                        <p class="progress">In Progress</p>
+
+                    {% else %}
+                        <p class="pending">Pending</p>
+
+                    {% endif %}
+                </div>
+
             {% empty %}
+
                 <p>No tasks available.</p>
+
             {% endfor %}
+
         </div>
 
     </main>
 
 </div>
+
+{% endblock %}
